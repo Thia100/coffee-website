@@ -1,0 +1,415 @@
+:root {
+
+    --bg-color:#EEEEEC;
+    --header-color:#3A1E1B;
+    --highlight:#D2C6BC;
+
+    --body-font: "Montserrat Alternates", sans-serif;
+    --heading-fonts:"Merriweather", serif;
+
+    --fw-800:800;
+    --fw-700:700;
+    --fw-600:600;
+    --fw-500:500;
+    --fw-400:400;
+
+    --fs-s: 0.833rem;
+    --fs-medium:1rem;
+    --fs-l: 1.5rem;
+    --fs-xl:3rem;
+    
+    --links-fs: 1.5rem;
+    --normal-font-size: 0.938rem;
+ 
+    
+    --header-height:3.5rem;
+    --z-tooltip:10;
+    --z-fixed:100;
+}
+
+.container {
+  max-width: 1120px;
+  margin-inline: 1.5rem;
+}
+
+/* Allows scrolling smoothly until section is visible*/
+html {
+  scroll-behavior: smooth;
+}
+
+body{
+    font-family: var(--body-font);
+    background-color:#ede0d4;
+    /* Not settin fonts cause i want to set for individuals */
+    /* No seeting bg */
+}
+
+.header ul {
+  list-style: none;
+}
+
+.header a, .hero-content a {
+  text-decoration: none;
+}
+
+
+
+/* Header & navigation */
+.header {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  background-color: var(--highlight);
+  z-index: var(--z-fixed);
+}
+
+.nav {
+  position: relative;
+  height: var(--header-height);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-logo {
+  color: var(--header-color);
+  font-weight: var(--fw-800);
+  letter-spacing: .04rem;
+  font-size: clamp(1.375rem, 1.148rem + 1.14vw, 2rem);
+  font-style: italic;
+  font-family: var(--heading-fonts);
+}
+
+
+.nav-list,
+.nav-social{
+    display: flex;
+}
+
+.nav-list{
+    flex-direction: column;
+    row-gap: 3rem;
+}
+
+.nav-link{
+  position: relative;
+  color: var(--header-color);
+  /* fontsize */
+  font-size: var(--links-fs);
+  font-weight: var(--fw-500);
+  display: inline-flex;
+  align-items: center;
+  transition: opacity .4s;
+}
+
+
+/* arrow */
+.nav-link i{
+    /* fontsize */
+  font-size: 2rem;
+  position: absolute;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .4s, visibility .4s;
+}
+
+.nav-link span{
+  position: relative;
+  transition: margin .4s;
+}
+
+.nav-link span::after{
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background-color: var(--header-color);
+  transition: width .4s ease-out;
+}
+
+.nav-link:hover span{
+    margin-left: 2.5rem;
+}
+
+.nav-link:hover i{
+  opacity: 1;
+  visibility: visible;
+}
+
+.nav-link:hover span::after{
+    width: 100%;
+}
+
+.nav-list:has(.nav-link:hover) .nav-link:not(:hover){
+    opacity: .4;
+}
+
+
+
+.nav-social{
+    column-gap: 1rem;
+}
+
+.nav-social-link{
+  color: var(--header-color);
+  /* font-size */
+  font-size: 1.5rem;
+  transition: transform .4s;
+}
+
+
+/* wOULD LOVE TO USE AGAIN */
+.nav-social-link:hover{
+    transform: translateY(-.25rem);
+}
+
+
+
+
+
+
+
+.hero-container{
+    background-image: url("../images/hero.webp");
+    background-size: cover;
+    background-repeat: no-repeat;
+    height: 100vh;
+    display: flex;
+    justify-content: center; 
+    align-items: center;    
+    text-align: center; 
+}
+
+.hero-content{
+    color: #ede0d4;
+}
+.hero-content h1{
+    font-weight: var(--fw-700);
+    font-family: var(--heading-fonts);
+    font-size:clamp(1.75rem, 0.932rem + 4.09vw, 4rem);
+    letter-spacing: .1rem;
+}
+
+
+
+
+
+.hero-buttons{
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    row-gap: 1rem;
+}
+
+.btn a{
+    border: 1px solid #ede0d4;
+    display: inline-block;             
+    width: 150px;  
+    padding: 8px 0;            
+    text-align: center;  
+    color: #ede0d4; 
+    font-weight: var(--fw-500);
+    font-size: 22px;
+    border-radius: 26px;
+    transition: background-color 0.3s;
+}
+
+.btn1 a{
+    background-color: var(--header-color);
+}
+.btn2 a{
+    background-color: #a78605;
+}
+.hero-buttons:hover .btn1 a{
+    background-color: #a78605;
+}
+.hero-buttons:hover .btn2 a{
+    background-color: var(--header-color);
+} 
+
+
+
+
+
+
+h2{
+  position: relative;
+  display: inline-block;
+  color: #ede0d4;
+  font-weight: var(--fw-700);
+  font-size: 1.8rem;
+  font-family: var(--heading-fonts);
+  
+}
+
+h2::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;   /* distance from text */
+  left: 100px;
+  width: 50%;     /* line length */
+  height: 3px;    /* thickness */
+  background:#a78605; /* color */
+}
+
+
+
+
+
+
+
+
+
+
+/* 
+.aboutUs-gallery{
+  background-color: var(--header-color);
+} */
+
+
+.about-us p{
+  font-weight: var(--fw-400);
+  font-size: 1.25rem;
+  line-height: 1.8rem;
+}
+
+.learn-more{
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  /* padding: 100px 0 40px 0; */
+}
+.learn-more h2{
+
+}
+
+
+
+.about-us{
+  font-family: var(--body-font);
+  padding: 40px 20px;
+  display: grid;
+  grid-template-columns: 1fr;
+  justify-content: center;
+  align-content: center;
+  background-color: var(--header-color);
+  color: #ede0d4;
+  gap: 6rem;
+  margin-top: 2rem;
+}
+
+
+
+
+.learn-more a{
+  display: inline-block;
+  align-self: flex-start;
+  color: #ede0d4;
+  text-decoration: none;
+  border: 1px solid #ede0d4;
+  padding: 6px 16px;
+  font-weight: var(--fw-500);
+  font-size: 20px;
+  transition: background-color 0.3s;
+}
+.learn-more a:hover{
+  background-color: #a78605;
+}
+
+h3{
+  font-family: var(--body-font);
+  font-weight: var(--fw-600);
+  font-size: 1.55rem;
+}
+
+
+
+
+.opening-hours{
+  line-height: 2.5rem;
+  /* padding: 60px 0 40px 0; */
+}
+.opening-hours ul{
+  list-style: none;
+}
+
+.opening-hours ul span{
+  color: #a78605;
+  font-weight: var(--fw-600);
+}
+.opening-hours ul li{
+  font-size: 1.2rem;
+}
+.opening-hours h3{
+  align-self:self-start
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.gallery{
+  
+}
+
+
+
+.prompt{
+  background-image: url("../images/bgimg.webp");
+  /* background-color: rgba(0,0,0,0.5); */
+  background-size: cover;
+  background-repeat: no-repeat;
+  height: 50vh;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  justify-content: center; 
+  align-items: center;    
+  text-align: center; 
+  color: white;
+}
+
+.about h2{
+  color: var(--header-color);
+}
+.about{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  justify-content: center;
+  align-content: center;
+  padding: 20px;
+  gap: 4rem;
+  margin-top: 2rem;
+  max-width: 1160px;
+}
+.about img{
+  width: 100%;
+  min-width: 300px;
+  height: auto;
+  text-align: center;
+  align-self: center;
+}
+.about .about-text{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin: 0 auto;
+}
+.about .about-text p{
+  font-family: var(--body-font);
+  font-size: 20px;
+}

@@ -1,0 +1,22 @@
+
+@media only screen and (min-width: 800px){
+  .about-us {
+    grid-template-columns: 450px  350px; 
+   
+    /* grid-template-columns: 450px  350px; 
+    justify-content: center;
+    align-items: center; */
+    
+    /* 2 equal columns */
+    /* align-items: start; */
+  }
+  .about{
+    /* width: 1150px; */
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    justify-content: center;
+    align-content: center;
+    margin: 0 auto;
+  }
+
+}

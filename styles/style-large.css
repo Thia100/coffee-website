@@ -1,0 +1,35 @@
+@media screen and (min-width: 1200px) {
+  .container {
+    margin-inline: auto;
+  }
+
+  .nav {
+    height: calc(var(--header-height) + 2rem);
+  }
+
+  .nav-toggle, 
+  .nav-close {
+    display: none;
+  }
+
+  .nav-link {
+    font-size: var(--normal-font-size);
+  }
+
+  .nav-link i {
+    font-size: 1.5rem;
+  }
+
+  .nav-list {
+    flex-direction: row;
+    column-gap: 3.5rem;
+  }
+
+  .nav-menu {
+    display: flex;
+    align-items: center;
+    column-gap: 3.5rem;
+  }
+  
+  
+}
